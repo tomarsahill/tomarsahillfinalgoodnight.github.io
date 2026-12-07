@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#090610">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Before Midnight · Aditi's Chapter 18</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<button id="soundBtn" class="glass" aria-pressed="false" aria-label="Toggle music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+    <path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>
+    <path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/>
+  </svg>
+</button>
+
+<main>
+  <!-- Screen 1: Opening / Late Night Arrival -->
+  <section id="s0">
+    <div class="moon-wrap">
+      <button class="moon" id="moon1" aria-label="Sleepy moon"></button>
+    </div>
+    <p class="eyebrow">7 December · Late Night</p>
+    <h1>Before your 18th birthday ends, Aditi…</h1>
+    <p class="soft">The noise of the day is fading out. Take one quiet minute with me before midnight.</p>
+    <button class="btn main" data-go="1">Step into the night</button>
+  </section>
+
+  <!-- Screen 2: Wishing Star Jar / Good Wishes for Chapter 18 -->
+  <section id="s1" hidden>
+    <p class="eyebrow">Good Wishes for 18</p>
+    <h2>Tap each star to keep a wish</h2>
+    <p class="soft" id="wishStatus" aria-live="polite">5 wishes waiting for your new year</p>
+    <div class="star-grid" id="starGrid"></div>
+    <div class="wish-card glass" id="wishDisplay" aria-live="polite">
+      <p id="wishText">Tap a glowing star above to open a blessing for your 18th year.</p>
+    </div>
+    <button class="btn main" id="toLanternBtn" data-go="2" hidden>Light your sky lantern</button>
+  </section>
+
+  <!-- Screen 3: Sky Lantern Release -->
+  <section id="s2" hidden>
+    <p class="eyebrow">Letting Go &amp; Looking Forward</p>
+    <h2>Send a wish into the sky</h2>
+    <p class="soft" id="lanternHint">Type a secret wish for 18 (or leave it blank) and tap the lantern to light it.</p>
+    
+    <div class="lantern-stage" id="lanternStage">
+      <div class="lantern-glow" id="lanternGlow"></div>
+      <button class="lantern-btn" id="lanternBtn" aria-label="Light and release sky lantern">
+        <svg viewBox="0 0 160 210" class="lantern-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="lCore" cx="50%" cy="58%" r="55%">
+              <stop offset="0%" stop-color="#fff9db"/>
+              <stop offset="45%" stop-color="#ffbe55"/>
+              <stop offset="85%" stop-color="#d95b26"/>
+              <stop offset="100%" stop-color="#7c2018"/>
+            </radialGradient>
+            <radialGradient id="lDim" cx="50%" cy="58%" r="55%">
+              <stop offset="0%" stop-color="#6b4438"/>
+              <stop offset="70%" stop-color="#3a1c24"/>
+              <stop offset="100%" stop-color="#1f0d14"/>
+            </radialGradient>
+          </defs>
+          <!-- Top wire & rim -->
+          <ellipse cx="80" cy="24" rx="26" ry="6" fill="none" stroke="#8a6a2e" stroke-width="2.5"/>
+          <!-- Lantern paper body -->
+          <path class="l-body" d="M54 24 C22 52, 20 120, 48 164 L112 164 C140 120, 138 52, 106 24 Z" fill="url(#lDim)" stroke="#d6b26a" stroke-width="1.5"/>
+          <!-- Ribs -->
+          <path d="M80 24 L80 164 M64 24 C45 65, 45 120, 62 164 M96 24 C115 65, 115 120, 98 164" fill="none" stroke="rgba(60,18,12,0.35)" stroke-width="1.5"/>
+          <!-- Bottom rim & fuel cell -->
+          <ellipse cx="80" cy="164" rx="32" ry="7" fill="#2b1216" stroke="#d6b26a" stroke-width="2"/>
+          <path d="M48 164 L112 164 M64 160 L96 168 M96 160 L64 168" stroke="#8a6a2e" stroke-width="1.5"/>
+          <!-- Inner flame -->
+          <path class="l-flame" d="M80 132 Q90 146 80 158 Q70 146 80 132 Z" fill="#fff6c9"/>
+        </svg>
+      </button>
+    </div>
+
+    <input type="text" id="secretWish" class="wish-input glass" maxlength="80" placeholder="Write a quiet wish for 18…" aria-label="Your secret wish">
+    <button class="btn main" id="releaseBtn" hidden>Release into the stars ↑</button>
+    <button class="btn main" id="toNoteBtn" data-go="3" hidden>Read your goodnight note</button>
+  </section>
+
+  <!-- Screen 4: Closing Parchment Note & Goodnight -->
+  <section id="s3" hidden>
+    <p class="eyebrow">End of 7 December</p>
+    <h2>Goodnight, my Kidu</h2>
+    <div class="scroll open">
+      <div class="rod"></div>
+      <div class="paper">
+        <div>
+          <div class="sheetpaper" id="closingLetter"></div>
+        </div>
+      </div>
+      <div class="rod"></div>
+    </div>
+
+    <div class="goodnight-box">
+      <button class="moon up" id="moon2" aria-label="Goodnight moon"></button>
+      <p class="gn-title">Sleep peacefully tonight, Aditi.</p>
+      <p class="soft">Chapter 18 has officially begun — and I'm right beside you through all of it.</p>
+      <button class="btn glass" id="replayBtn">Watch the night again</button>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

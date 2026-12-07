@@ -1,0 +1,88 @@
+:root{color-scheme:dark;
+  --night:#090610;--wine:#5a1632;--wine-deep:#2c0b1b;--parch:#efdcb4;
+  --gold:#d6b26a;--ivory:#fff5e4;--blush:#f4aabd;--ink:#240d14;
+  --ui:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --script:"Dancing Script","Snell Roundhand",cursive;
+  --hand:"Caveat","Bradley Hand","Noteworthy",cursive}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b1029 0%,#090610 75%);color:var(--ivory);font:17px/1.5 var(--ui);overflow-x:hidden;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+button,input{font:inherit;color:inherit}
+button{touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+#sky{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:430px;margin:0 auto}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding-block:68px 44px}
+
+.eyebrow{font:700 21px var(--hand);color:var(--gold);letter-spacing:.03em;margin:0}
+h1{margin:0;font:700 44px/1.12 var(--script);color:var(--ivory);text-wrap:balance}
+h2{margin:0;font:700 40px/1.12 var(--script);color:var(--blush);text-wrap:balance}
+p{margin:0}
+.soft{color:#d8c6d2;font-size:15.5px;max-width:340px}
+
+.glass{background:rgba(255,245,228,.11);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  border:.5px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.4)}
+.btn{min-height:50px;padding:12px 28px;border-radius:999px;font-weight:600;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.btn:active{transform:scale(.94)}
+.btn.main{background:linear-gradient(#f8bccb,#ee97ae);color:#3d0e20;border:0;box-shadow:inset 0 1px 0 #ffe3ea,0 8px 24px rgba(244,170,189,.28)}
+
+#soundBtn{position:fixed;z-index:20;top:calc(12px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0}
+#soundBtn svg{width:21px;height:21px}
+#soundBtn[aria-pressed=false] .on,#soundBtn[aria-pressed=true] .off{display:none}
+
+/* Moon */
+.moon{width:138px;height:138px;border:0;background:none;padding:0;animation:float 5s ease-in-out infinite}
+.moon svg{width:100%;height:100%;overflow:visible}
+.moon .awake,.moon.up .asleep{display:none}
+.moon.up .awake{display:inline}
+.zz{animation:z 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-2.5deg)}}
+@keyframes z{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* Wishing Stars */
+.star-grid{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;width:100%;margin-block:4px}
+.star-btn{width:62px;height:62px;border-radius:50%;border:1px solid rgba(214,178,106,.35);background:rgba(90,22,50,.35);display:grid;place-items:center;transition:all .3s ease;position:relative}
+.star-btn svg{width:32px;height:32px;color:var(--gold);transition:transform .3s ease,filter .3s ease}
+.star-btn.opened{background:linear-gradient(145deg,var(--wine),var(--wine-deep));border-color:var(--gold);box-shadow:0 0 18px rgba(214,178,106,.35)}
+.star-btn.opened svg{color:#ffe49e;filter:drop-shadow(0 0 8px rgba(255,228,158,.8));transform:scale(1.1)}
+.star-btn.active{transform:scale(1.12);box-shadow:0 0 24px rgba(244,170,189,.45);border-color:var(--blush)}
+.wish-card{width:100%;min-height:112px;border-radius:24px;padding:18px 20px;display:grid;place-items:center}
+#wishText{font:700 24px/1.3 var(--hand);color:var(--ivory)}
+
+/* Sky Lantern */
+.lantern-stage{position:relative;width:200px;height:230px;display:grid;place-items:center;margin-block:4px}
+.lantern-glow{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,85,.45),rgba(217,91,38,.12) 60%,transparent 75%);opacity:0;transform:scale(.7);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+.lantern-stage.lit .lantern-glow{opacity:1;transform:scale(1.25);animation:pulseGlow 2.4s ease-in-out infinite alternate}
+@keyframes pulseGlow{to{transform:scale(1.4);opacity:.85}}
+.lantern-btn{background:none;border:0;padding:0;width:160px;height:210px;position:relative;transition:transform 3.2s cubic-bezier(.22,.61,.36,1),opacity 2.8s ease}
+.lantern-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+.l-flame{opacity:0;transform-origin:80px 155px;transition:opacity .4s ease}
+.lantern-stage.lit .l-body{fill:url(#lCore)}
+.lantern-stage.lit .l-flame{opacity:1;animation:flicker .45s ease-in-out infinite alternate}
+.lantern-stage.lit .lantern-btn{animation:sway 3.5s ease-in-out infinite alternate}
+.lantern-stage.released .lantern-btn{animation:none;transform:translateY(-110vh) scale(.22) rotate(6deg);opacity:0;pointer-events:none}
+.lantern-stage.released .lantern-glow{opacity:0;transition:opacity 1.2s ease}
+@keyframes flicker{to{transform:scale(.88,1.12) rotate(3deg)}}
+@keyframes sway{from{transform:translateY(-4px) rotate(-2deg)}to{transform:translateY(5px) rotate(2deg)}}
+
+.wish-input{width:100%;padding:14px 18px;border-radius:16px;text-align:center;font-size:15.5px;color:var(--ivory)}
+.wish-input::placeholder{color:rgba(220,203,214,.6)}
+
+/* Parchment Scroll */
+.scroll{width:100%;position:relative;margin-top:6px}
+.rod{height:20px;border-radius:11px;position:relative;z-index:2;background:linear-gradient(#f8ebcb,#d9bd85 55%,#a98a56);box-shadow:0 5px 12px rgba(0,0,0,.45)}
+.paper{display:grid;grid-template-rows:1fr;margin:-7px 10px}
+.paper>div{overflow:hidden}
+.sheetpaper{background:url("textures/white.jpg");background-size:cover;color:var(--ink);text-align:left;padding:30px 20px 34px;box-shadow:inset 0 0 18px rgba(140,100,50,.32);font:700 23.5px/1.6 var(--script);display:flex;flex-direction:column;gap:14px}
+.sheetpaper .sign{text-align:right;font-size:26px;margin-top:6px;color:#5a1632}
+
+.goodnight-box{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:12px}
+.gn-title{font:700 28px/1.2 var(--hand);color:var(--gold)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+}
